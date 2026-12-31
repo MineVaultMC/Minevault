@@ -1,68 +1,346 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="MineVault — discover and download Minecraft mods.">
+<meta name="description" content="MineVault — free Minecraft mods.">
 <title>MineVault — Minecraft Mods</title>
 <style>
-:root{--bg:#080c0a;--panel:#101813;--panel2:#142019;--line:#223329;--green:#7cff6b;--green2:#35d65a;--muted:#9aada0;--text:#f1fff3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#183522 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#080c0ae8;backdrop-filter:blur(14px);border-bottom:1px solid #1d2b21}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.7px}.logo{height:38px;width:38px;border-radius:12px;background:linear-gradient(145deg,#9cff7d,#26b84d);display:grid;place-items:center;color:#071009;font-size:22px;box-shadow:0 0 24px #4de65a40}
-nav{display:flex;gap:26px;color:#b8c8bc;font-size:14px}nav a:hover{color:var(--green)}.nav-cta,.btn{border:0;border-radius:10px;background:var(--green);color:#071009;padding:11px 16px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nav-cta:hover,.btn:hover{background:#a0ff91;transform:translateY(-1px)}
-.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:900}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-3px;margin:17px 0}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn.secondary{background:#16231a;color:#e8ffeb;border:1px solid #2b4431}.hero-art{min-height:320px;border:1px solid #294331;border-radius:24px;background:linear-gradient(145deg,#14251a,#0d1510 65%);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 20px 70px #0008}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #5aff6c24;border-radius:50%;width:270px;height:270px}.hero-art:after{width:360px;height:360px}.cube{font-size:115px;filter:drop-shadow(0 0 30px #60ff6a55);z-index:1}.art-label{position:absolute;bottom:20px;left:22px;color:#9eb4a2;font-size:12px;letter-spacing:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 60px}.stat{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#0d140f}.stat strong{font-size:23px;display:block}.stat span{color:var(--muted);font-size:12px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-head h2{margin:7px 0 0;font-size:27px;letter-spacing:-.8px}.section-head p{margin:0;color:var(--muted);font-size:13px}
-.tools{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}.search{flex:1;min-width:220px;background:#0e1711;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--green)}select{background:#0e1711;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:0 13px;font:inherit}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mod{border:1px solid var(--line);border-radius:16px;background:linear-gradient(150deg,#111b14,#0d130f);overflow:hidden;transition:.2s}.mod:hover{transform:translateY(-4px);border-color:#47784e;box-shadow:0 15px 35px #0005}.thumb{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#203e28,#101a13)}.thumb:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #a3ff9c26;transform:rotate(45deg)}.thumb .emoji{font-size:60px;z-index:1;filter:drop-shadow(0 7px 14px #0008)}.tag{position:absolute;top:12px;left:12px;background:#071009d9;color:var(--green);border:1px solid #47784e;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:900;letter-spacing:.8px}.mod-body{padding:17px}.mod h3{margin:0 0 8px;font-size:17px}.mod p{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px;margin:0 0 15px}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}.pill{font-size:10px;color:#b6c8ba;background:#1a271d;padding:5px 8px;border-radius:6px}.mod-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1d2b21;padding-top:13px}.version{color:var(--muted);font-size:11px}.download{font-size:12px;font-weight:850;color:var(--green);background:#193020;border:1px solid #315c38;border-radius:8px;padding:9px 12px;cursor:pointer}.download:hover{background:#23452b}.empty{display:none;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
-.upload{margin:65px 0 55px;padding:28px;border:1px solid #31543a;border-radius:18px;background:linear-gradient(120deg,#132519,#0d1510);display:flex;justify-content:space-between;align-items:center;gap:20px}.upload h2{margin:0 0 7px}.upload p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.upload .btn{white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:25px 0;color:#829488;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.notice{margin-top:16px;color:#91a596;font-size:11px;line-height:1.5}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:52px}.hero-art{min-height:230px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:13px}.nav-cta{display:none}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}nav{display:none}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:19px}.upload{align-items:flex-start;flex-direction:column}.hero h1{letter-spacing:-2px}.section-head{align-items:flex-start;flex-direction:column}}
+:root {
+  --bg:#080c0a;
+  --panel:#101813;
+  --line:#223329;
+  --green:#7cff6b;
+  --muted:#9aada0;
+  --text:#f1fff3;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 75% -10%,#183522 0,transparent 38%),var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+}
+a { color:inherit; text-decoration:none; }
+.wrap { width:min(1120px,calc(100% - 40px)); margin:auto; }
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#080c0ae8;
+  border-bottom:1px solid #1d2b21;
+}
+.nav {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  font-size:21px;
+}
+.logo {
+  height:38px;
+  width:38px;
+  border-radius:12px;
+  background:linear-gradient(145deg,#9cff7d,#26b84d);
+  display:grid;
+  place-items:center;
+  color:#071009;
+  font-size:22px;
+}
+nav { display:flex; gap:26px; color:#b8c8bc; font-size:14px; }
+.btn {
+  border-radius:10px;
+  background:var(--green);
+  color:#071009;
+  padding:11px 16px;
+  font-weight:850;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero {
+  padding:76px 0 58px;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:38px;
+  align-items:center;
+}
+.eyebrow {
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:900;
+}
+.hero h1 {
+  font-size:clamp(42px,6vw,68px);
+  line-height:1.02;
+  letter-spacing:-3px;
+  margin:17px 0;
+}
+.hero h1 span { color:var(--green); }
+.hero p {
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+}
+.hero-art {
+  min-height:300px;
+  border:1px solid #294331;
+  border-radius:24px;
+  background:linear-gradient(145deg,#14251a,#0d1510);
+  display:grid;
+  place-items:center;
+}
+.cube { font-size:115px; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:60px;
+}
+.stat {
+  padding:18px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#0d140f;
+}
+.stat strong { font-size:21px; display:block; }
+.stat span { color:var(--muted); font-size:12px; }
+.section-head { margin-bottom:20px; }
+.section-head h2 { font-size:27px; }
+.tools { display:flex; gap:10px; margin-bottom:20px; }
+.search,select {
+  background:#0e1711;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px;
+  color:var(--text);
+  font:inherit;
+}
+.search { flex:1; min-width:0; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.mod {
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(150deg,#111b14,#0d130f);
+  overflow:hidden;
+}
+.thumb {
+  height:145px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#203e28,#101a13);
+}
+.emoji { font-size:60px; }
+.tag {
+  color:var(--green);
+  font-size:11px;
+  font-weight:900;
+}
+.mod-body { padding:17px; }
+.mod h3 { margin:0 0 8px; font-size:19px; }
+.mod p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.55;
+}
+.meta { display:flex; gap:7px; margin:15px 0; }
+.pill {
+  font-size:11px;
+  color:#b6c8ba;
+  background:#1a271d;
+  padding:6px 9px;
+  border-radius:6px;
+}
+.mod-foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #1d2b21;
+  padding-top:13px;
+}
+.version { color:var(--muted); font-size:11px; }
+.download {
+  font-size:12px;
+  font-weight:850;
+  color:var(--green);
+  background:#193020;
+  border:1px solid #315c38;
+  border-radius:8px;
+  padding:9px 12px;
+}
+.notice {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:16px;
+}
+.upload {
+  margin:65px 0 55px;
+  padding:28px;
+  border:1px solid #31543a;
+  border-radius:18px;
+  background:#132519;
+}
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0;
+  color:#829488;
+  font-size:12px;
+}
+@media(max-width:800px) {
+  .hero { grid-template-columns:1fr; }
+  .grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:560px) {
+  nav { display:none; }
+  .grid { grid-template-columns:1fr; }
+  .stats { gap:7px; }
+  .tools { flex-wrap:wrap; }
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#"><span class="logo">◆</span> MINEVAULT</a>
-  <nav><a href="#mods">Browse mods</a><a href="#about">About</a><a href="#upload">Submit a mod</a></nav>
-  <a class="nav-cta" href="#mods">Explore mods ↗</a>
-</div></header>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo">◆</span> MINEVAULT</a>
+    <nav>
+      <a href="#mods">Browse mods</a>
+      <a href="#about">About</a>
+      <a href="#upload">Submit a mod</a>
+    </nav>
+    <a class="btn" href="#mods">Explore mods ↗</a>
+  </div>
+</header>
+
 <main class="wrap">
+
 <section class="hero">
-  <div><div class="eyebrow">✦ The community mod library</div>
+  <div>
+    <div class="eyebrow">✦ The community mod library</div>
     <h1>Upgrade your<br>Minecraft <span>world.</span></h1>
-    <p>Discover new ways to play. Browse community-made Minecraft mods, check compatibility, and find your next favourite download.</p>
-    <div class="hero-actions"><a class="btn" href="#mods">Browse mods <span>→</span></a><a class="btn secondary" href="#about">What is MineVault?</a></div>
+    <p>Discover new ways to play. Browse community-made Minecraft mods and find your next favourite download.</p>
+    <a class="btn" href="#mods">Browse mods →</a>
   </div>
-  <div class="hero-art"><div class="cube">🧊</div><div class="art-label">YOUR NEXT ADVENTURE STARTS HERE</div></div>
+  <div class="hero-art">
+    <div class="cube">🧊</div>
+  </div>
 </section>
+
 <section class="stats">
-  <div class="stat"><strong>Community</strong><span>Made for Minecraft players</span></div>
-  <div class="stat"><strong>Discover</strong><span>Find your next favourite mod</span></div>
-  <div class="stat"><strong>Free</strong><span>Browse the library for free</span></div>
-</section>
-<section id="mods">
-  <div class="section-head"><div><div class="eyebrow">THE LIBRARY</div><h2>Explore mods</h2></div><p>Demo entries — replace these with your own mods.</p></div>
-  <div class="tools"><input class="search" id="search" placeholder="⌕  Search mods..." aria-label="Search mods"><select id="loader" aria-label="Filter by mod loader"><option value="">All loaders</option><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Quilt</option><option>Vanilla</option></select></div>
-  <div class="grid" id="grid">
-    <article class="mod" data-name="cave expansion" data-loader="Fabric"><div class="thumb"><span class="tag">WORLDGEN</span><span class="emoji">🪨</span></div><div class="mod-body"><h3>Cave Expansion</h3><p>Example listing: add new underground places and surprises to explore.</p><div class="meta"><span class="pill">Fabric</span><span class="pill">1.20.1</span></div><div class="mod-foot"><span class="version">Demo listing</span><button class="download" onclick="demoDownload()">Download ↗</button></div></div></article>
-    <article class="mod" data-name="better tools" data-loader="Forge"><div class="thumb" style="background:linear-gradient(135deg,#3b3020,#17140f)"><span class="tag">EQUIPMENT</span><span class="emoji">⚒️</span></div><div class="mod-body"><h3>Better Tools</h3><p>Example listing: a collection of tool ideas for your survival world.</p><div class="meta"><span class="pill">Forge</span><span class="pill">1.20.1</span></div><div class="mod-foot"><span class="version">Demo listing</span><button class="download" onclick="demoDownload()">Download ↗</button></div></div></article>
-    <article class="mod" data-name="forest life" data-loader="NeoForge"><div class="thumb" style="background:linear-gradient(135deg,#1d432b,#101a13)"><span class="tag">NATURE</span><span class="emoji">🌲</span></div><div class="mod-body"><h3>Forest Life</h3><p>Example listing: bring extra atmosphere and details to forests.</p><div class="meta"><span class="pill">NeoForge</span><span class="pill">1.21</span></div><div class="mod-foot"><span class="version">Demo listing</span><button class="download" onclick="demoDownload()">Download ↗</button></div></div></article>
+  <div class="stat">
+    <strong>Community</strong>
+    <span>Made for Minecraft players</span>
   </div>
-  <div class="empty" id="empty">No mods match that search. Try another name or loader.</div>
-  <p class="notice">The three cards above are sample content, not real mods. Their download buttons are placeholders until you add your own mod files and links.</p>
+  <div class="stat">
+    <strong>Discover</strong>
+    <span>Find your next favourite mod</span>
+  </div>
+  <div class="stat">
+    <strong>Free</strong>
+    <span>Browse the library for free</span>
+  </div>
 </section>
-<section class="upload" id="upload"><div><h2>Have a mod to share?</h2><p>MineVault is your place to showcase your Minecraft creations.<br>Contact the site owner or add your own mod listing when you update the site.</p></div><a class="btn" href="mailto:YOUR-EMAIL@example.com?subject=MineVault%20mod%20submission">Submit a mod ↗</a></section>
-<section id="about" style="padding-bottom:45px"><div class="eyebrow">ABOUT MINEVAULT</div><h2 style="margin:8px 0">Built for players who love to mod.</h2><p style="color:var(--muted);max-width:700px;line-height:1.7">MineVault is an independent fan project for sharing Minecraft mods. Minecraft is a trademark of Mojang Studios. MineVault is not affiliated with or endorsed by Mojang or Microsoft.</p></section>
+
+<section id="mods">
+  <div class="section-head">
+    <div class="eyebrow">THE LIBRARY</div>
+    <h2>Explore mods</h2>
+  </div>
+
+  <div class="tools">
+    <input class="search" id="search" placeholder="Search mods...">
+    <select id="loader">
+      <option value="">All loaders</option>
+      <option value="Fabric">Fabric</option>
+      <option value="Forge">Forge</option>
+      <option value="NeoForge">NeoForge</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <article class="mod" data-name="corzclient" data-loader="Fabric">
+      <div class="thumb">
+        <span class="emoji">⚡</span>
+      </div>
+      <div class="mod-body">
+        <span class="tag">CLIENT</span>
+        <h3>CorzClient</h3>
+        <p>A Minecraft client mod made for Fabric.</p>
+        <div class="meta">
+          <span class="pill">Fabric</span>
+          <span class="pill">Minecraft 1.21.11</span>
+        </div>
+        <div class="mod-foot">
+          <span class="version">CorzClient</span>
+          <a class="download" href="https://github.com/jinovan0405-star/Minevault/raw/refs/heads/main/Corzclient-1_21_11-cleaned.jar" download>
+            Download ↓
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="notice">MineVault is an independent community project. Always check mod compatibility before installing.</p>
+</section>
+
+<section class="upload" id="upload">
+  <h2>Have a mod to share?</h2>
+  <p>MineVault is your place to showcase your Minecraft creations.</p>
+</section>
+
+<section id="about" style="padding:30px 0 50px">
+  <div class="eyebrow">ABOUT MINEVAULT</div>
+  <h2>Built for players who love to mod.</h2>
+  <p style="color:var(--muted);line-height:1.7">
+    MineVault is an independent fan project for sharing Minecraft mods.
+    Minecraft is a trademark of Mojang Studios. MineVault is not affiliated
+    with or endorsed by Mojang or Microsoft.
+  </p>
+</section>
+
 </main>
-<footer><div class="wrap foot"><span>© 2026 MineVault. Made for the Minecraft community.</span><span>Play fair. Download safely. Respect creators.</span></div></footer>
+
+<footer>
+  <div class="wrap">
+    © 2026 MineVault. Made for the Minecraft community.
+  </div>
+</footer>
+
 <script>
-const search=document.getElementById('search'),loader=document.getElementById('loader');
-function filterMods(){const q=search.value.toLowerCase(),l=loader.value;let shown=0;document.querySelectorAll('.mod').forEach(card=>{const ok=card.dataset.name.includes(q)&&(!l||card.dataset.loader===l);card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
-search.addEventListener('input',filterMods);loader.addEventListener('change',filterMods);
-function demoDownload(){alert('This is a demo card. Replace its button with the download link for your actual mod file before publishing.')}
+const search = document.getElementById('search');
+const loader = document.getElementById('loader');
+
+function filterMods() {
+  const q = search.value.toLowerCase();
+  const l = loader.value;
+
+  document.querySelectorAll('.mod').forEach(card => {
+    const matchesName = card.dataset.name.includes(q);
+    const matchesLoader = !l || card.dataset.loader === l;
+    card.style.display = matchesName && matchesLoader ? '' : 'none';
+  });
+}
+
+search.addEventListener('input', filterMods);
+loader.addEventListener('change', filterMods);
 </script>
-</body></html>
+
+</body>
+</html>
