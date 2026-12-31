@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,6 +140,11 @@ nav { display:flex; gap:26px; color:#b8c8bc; font-size:14px; }
   border-radius:16px;
   background:linear-gradient(150deg,#111b14,#0d130f);
   overflow:hidden;
+  transition:transform .2s,border-color .2s;
+}
+.mod:hover {
+  transform:translateY(-4px);
+  border-color:#527e54;
 }
 .thumb {
   height:145px;
@@ -275,6 +280,7 @@ footer {
   </div>
 
   <div class="grid" id="grid">
+
     <article class="mod" data-name="corzclient" data-loader="Fabric">
       <div class="thumb"><span class="emoji">⚡</span></div>
       <div class="mod-body">
@@ -308,6 +314,24 @@ footer {
         </div>
       </div>
     </article>
+
+    <article class="mod" data-name="meteor fusion" data-loader="Fabric">
+      <div class="thumb"><span class="emoji">☄️</span></div>
+      <div class="mod-body">
+        <span class="tag">MOD</span>
+        <h3>Meteor Fusion</h3>
+        <p>Meteor Fusion OpSec Minecraft mod.</p>
+        <div class="meta">
+          <span class="pill">Fabric</span>
+          <span class="pill">Minecraft 1.21.11</span>
+        </div>
+        <div class="mod-foot">
+          <span class="version">Meteor Fusion</span>
+          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/Meteor%20Fusion.jar" download>Download ↓</a>
+        </div>
+      </div>
+    </article>
+
   </div>
 
   <p class="notice">MineVault is an independent community project. Always check mod compatibility before installing.</p>
@@ -356,3 +380,4 @@ loader.addEventListener('change', filterMods);
 </script>
 </body>
 </html>
+```
