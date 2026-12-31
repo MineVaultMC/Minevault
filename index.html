@@ -158,7 +158,7 @@ nav { display:flex; gap:26px; color:#b8c8bc; font-size:14px; }
   font-size:13px;
   line-height:1.55;
 }
-.meta { display:flex; gap:7px; margin:15px 0; }
+.meta { display:flex; gap:7px; margin:15px 0; flex-wrap:wrap; }
 .pill {
   font-size:11px;
   color:#b6c8ba;
@@ -172,6 +172,7 @@ nav { display:flex; gap:26px; color:#b8c8bc; font-size:14px; }
   align-items:center;
   border-top:1px solid #1d2b21;
   padding-top:13px;
+  gap:8px;
 }
 .version { color:var(--muted); font-size:11px; }
 .download {
@@ -274,6 +275,7 @@ footer {
 
   <div class="grid" id="grid">
 
+    <!-- CORZCLIENT -->
     <article class="mod" data-name="corzclient" data-loader="Fabric">
       <div class="thumb">
         <span class="emoji">⚡</span>
@@ -288,7 +290,29 @@ footer {
         </div>
         <div class="mod-foot">
           <span class="version">CorzClient</span>
-          <a class="download" href="https://github.com/jinovan0405-star/Minevault/raw/refs/heads/main/Corzclient-1_21_11-cleaned.jar" download>
+          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/Corzclient-1_21_11-cleaned.jar" download>
+            Download ↓
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- HB BYPASS -->
+    <article class="mod" data-name="hbbypass" data-loader="Fabric">
+      <div class="thumb">
+        <span class="emoji">🛡️</span>
+      </div>
+      <div class="mod-body">
+        <span class="tag">MOD</span>
+        <h3>HBbypass</h3>
+        <p>A Minecraft mod made for Fabric.</p>
+        <div class="meta">
+          <span class="pill">Fabric</span>
+          <span class="pill">Minecraft 1.21.11</span>
+        </div>
+        <div class="mod-foot">
+          <span class="version">HBbypass</span>
+          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/HBbypass.jar" download>
             Download ↓
           </a>
         </div>
