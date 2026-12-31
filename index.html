@@ -94,14 +94,16 @@ nav { display:flex; gap:26px; color:#b8c8bc; font-size:14px; }
   line-height:1.7;
 }
 .hero-art {
-  min-height:300px;
+  min-height:370px;
   border:1px solid #294331;
   border-radius:24px;
-  background:linear-gradient(145deg,#14251a,#0d1510);
-  display:grid;
-  place-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,transparent 65%,#080c0a55),
+    url('QCJ2YWpX8_BM_H3Ygh8JpnVavwV41R_uZRd15dLHxjltXLoN-dpUvAgdXfpRlBhN1aiCTK2Ixuj5wASlHssOl3kwxwEbZFstW42zq8qgrJETxFVdNjHOnPmJR9t_f1ztN1AL7pD1rtziWe_VomboFhM99JGUx23kagYYfnRvCaWm0h5va2D2lJ_HRyGDKLXd.jpeg')
+    center/cover no-repeat;
+  box-shadow:0 20px 60px #0008;
 }
-.cube { font-size:115px; }
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -204,6 +206,7 @@ footer {
 }
 @media(max-width:800px) {
   .hero { grid-template-columns:1fr; }
+  .hero-art { min-height:280px; }
   .grid { grid-template-columns:repeat(2,1fr); }
 }
 @media(max-width:560px) {
@@ -237,9 +240,7 @@ footer {
     <p>Discover new ways to play. Browse community-made Minecraft mods and find your next favourite download.</p>
     <a class="btn" href="#mods">Browse mods →</a>
   </div>
-  <div class="hero-art">
-    <div class="cube">🧊</div>
-  </div>
+  <div class="hero-art" role="img" aria-label="Minecraft castle artwork"></div>
 </section>
 
 <section class="stats">
@@ -274,12 +275,8 @@ footer {
   </div>
 
   <div class="grid" id="grid">
-
-    <!-- CORZCLIENT -->
     <article class="mod" data-name="corzclient" data-loader="Fabric">
-      <div class="thumb">
-        <span class="emoji">⚡</span>
-      </div>
+      <div class="thumb"><span class="emoji">⚡</span></div>
       <div class="mod-body">
         <span class="tag">CLIENT</span>
         <h3>CorzClient</h3>
@@ -290,18 +287,13 @@ footer {
         </div>
         <div class="mod-foot">
           <span class="version">CorzClient</span>
-          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/Corzclient-1_21_11-cleaned.jar" download>
-            Download ↓
-          </a>
+          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/Corzclient-1_21_11-cleaned.jar" download>Download ↓</a>
         </div>
       </div>
     </article>
 
-    <!-- HB BYPASS -->
     <article class="mod" data-name="hbbypass" data-loader="Fabric">
-      <div class="thumb">
-        <span class="emoji">🛡️</span>
-      </div>
+      <div class="thumb"><span class="emoji">🛡️</span></div>
       <div class="mod-body">
         <span class="tag">MOD</span>
         <h3>HBbypass</h3>
@@ -312,13 +304,10 @@ footer {
         </div>
         <div class="mod-foot">
           <span class="version">HBbypass</span>
-          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/HBbypass.jar" download>
-            Download ↓
-          </a>
+          <a class="download" href="https://github.com/MineVaultMC/Minevault/raw/refs/heads/main/HBbypass.jar" download>Download ↓</a>
         </div>
       </div>
     </article>
-
   </div>
 
   <p class="notice">MineVault is an independent community project. Always check mod compatibility before installing.</p>
@@ -365,6 +354,5 @@ function filterMods() {
 search.addEventListener('input', filterMods);
 loader.addEventListener('change', filterMods);
 </script>
-
 </body>
 </html>
